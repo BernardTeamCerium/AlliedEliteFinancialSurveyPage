@@ -380,7 +380,7 @@
       .then(function () {
         submitBtn.disabled = false;
         submitBtn.classList.remove("is-loading");
-        $(".btn__label", submitBtn).textContent = "Submit my information";
+        $(".btn__label", submitBtn).textContent = "Submit My Information";
       });
   });
 })();

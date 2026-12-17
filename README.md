@@ -21,7 +21,7 @@ apps-script/Code.gs    Google Apps Script that writes responses to the Sheet
 | 1. About you | First name\*, last name\*, main phone\*, secondary phone, primary email\* |
 | 2. Home address | Street\*, city\*, state\*, ZIP\* |
 | 3. Business address | "Same as home" shortcut, street\*, city\*, state\*, ZIP\*, assistant/receptionist name |
-| 4. Milestones & family | Birthday\* (month and day; year optional), marital status\* (married / domestic partner / single), spouse or partner name\*, spouse or partner birthday, anniversary, children yes/no\*, each child's name and birthday, other family notes |
+| 4. Milestones & family | Birthday\* (month and day; year optional), marital status\* (Married / Domestic Partner / Single), spouse or partner name\*, spouse or partner birthday, anniversary, children yes/no\*, each child's name and birthday, other family notes |
 | 5. Interests & favorites | Special interests, sports teams, favorite restaurant, type of music, cigar, wine, beer, cocktail, dessert, coffee, travel destination, food preferences (all optional) |
 | 6. Event gear & updates | Shirt size\* (XS–XXXL), any other updates |
 
