@@ -59,7 +59,7 @@ and submitting shows a notice.
 The site is plain static files with no build step. Any static host works:
 
 - **GitHub Pages:** repository **Settings → Pages → Deploy from branch**, choose the branch and `/ (root)`.
-- **Netlify / Cloudflare Pages / Vercel:** drag in the folder or connect the repo, with no build command.
+- **Netlify (current host):** connected to this GitHub repo. `netlify.toml` tells it there is no build step and to publish the repo root. Set the site's production branch (Site configuration → Build & deploy → Branches) to the branch that holds these files.
 - **Existing website:** upload the files to a folder such as `alliedelitefinancial.com/agent-update/`.
 
 To try it locally: `python3 -m http.server 8000`, then open http://localhost:8000.
