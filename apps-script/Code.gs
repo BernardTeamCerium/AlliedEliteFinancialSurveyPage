@@ -41,6 +41,18 @@ var COLUMNS = [
   ['children',           'Children (Name & Birthday)'],
   ['childrenJson',       'Children (JSON)'],
   ['familyNotes',        'Family Notes'],
+  ['specialInterests',   'Special Interests'],
+  ['sportsTeams',        'Sports Teams'],
+  ['favoriteRestaurant', 'Favorite Restaurant'],
+  ['musicType',          'Type of Music'],
+  ['cigar',              'Cigar'],
+  ['wine',               'Wine'],
+  ['beer',               'Beer'],
+  ['cocktail',           'Cocktail'],
+  ['dessert',            'Dessert'],
+  ['coffee',             'Coffee'],
+  ['travelDestination',  'Travel Destination'],
+  ['foodPreferences',    'Food Preferences'],
   ['shirtSize',          'Shirt Size'],
   ['otherUpdates',       'Other Updates']
 ];
