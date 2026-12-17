@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Agent Information Update | Allied Elite Financial</title>
+  <meta name="description" content="Allied Elite Financial annual agent information update." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/img/mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- ============ HERO / INTRO ============ -->
+  <header class="hero">
+    <div class="hero__peaks" aria-hidden="true"></div>
+    <nav class="hero__nav">
+      <a href="https://alliedelitefinancial.com/" class="hero__brand" aria-label="Allied Elite Financial home">
+        <img src="assets/img/logo-white.png" alt="Allied Elite Financial" width="180" height="116" />
+      </a>
+    </nav>
+
+    <div class="hero__inner">
+      <p class="eyebrow">2026 Agent Directory</p>
+      <h1>Annual Agent Information Update</h1>
+      <p class="hero__lead">
+        You're part of the Allied Elite family, and we want to keep it that way. Each year we update
+        our records so the right mailings, materials and event gear reach you, and so we can mark
+        the moments that matter to you and your family.
+      </p>
+
+      <ul class="hero__points">
+        <li><span class="dot"></span>Takes about 5 minutes</li>
+        <li><span class="dot"></span>Kept private to the Allied Elite team</li>
+        <li><span class="dot"></span>Fields marked <span class="req">*</span> are required</li>
+      </ul>
+
+      <a href="#survey" class="btn btn--primary btn--lg">Start the update</a>
+    </div>
+  </header>
+
+  <main id="survey" class="survey">
+    <div class="intro-card">
+      <h2>Why we're asking</h2>
+      <p>
+        To keep our records current and make sure you receive everything correctly, please confirm
+        or update your information below. Mailings, materials and your gear for upcoming events all
+        depend on it.
+      </p>
+      <p>
+        This year we've added a few questions about your birthday, anniversary and family. We'd
+        like to celebrate the milestones in your life, not just the ones in your business. Share
+        only what you're comfortable with.
+      </p>
+      <p class="muted">
+        Questions? Reply to the email this came with, or write to
+        <a href="mailto:general@retireaef.com">general@retireaef.com</a>. If we haven't heard back
+        by next week, Shari Sims will follow up directly.
+      </p>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+      <div class="progress__bar"><span id="progressFill"></span></div>
+      <span class="progress__label" id="progressLabel">0% complete</span>
+    </div>
+
+    <form id="agentForm" novalidate>
+      <!-- Honeypot: hidden from people, catches bots -->
+      <div class="hp" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <!-- 1. About you -->
+      <section class="card" data-step="1">
+        <header class="card__head">
+          <span class="card__num">1</span>
+          <div>
+            <h2>About you</h2>
+            <p>Your name and the best ways to reach you.</p>
+          </div>
+        </header>
+
+        <div class="grid grid--2">
+          <div class="field">
+            <label for="firstName">First name <span class="req">*</span></label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last name <span class="req">*</span></label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" required />
+          </div>
+          <div class="field">
+            <label for="mainPhone">Main phone <span class="req">*</span></label>
+            <input id="mainPhone" name="mainPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required />
+          </div>
+          <div class="field">
+            <label for="secondaryPhone">Secondary phone</label>
+            <input id="secondaryPhone" name="secondaryPhone" type="tel" placeholder="(555) 555-5555" />
+          </div>
+          <div class="field field--full">
+            <label for="email">Primary email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Home address -->
+      <section class="card" data-step="2">
+        <header class="card__head">
+          <span class="card__num">2</span>
+          <div>
+            <h2>Home address</h2>
+            <p>Where we send personal mailings and gifts.</p>
+          </div>
+        </header>
+
+        <div class="grid grid--addr">
+          <div class="field field--full">
+            <label for="homeAddress">Street address <span class="req">*</span></label>
+            <input id="homeAddress" name="homeAddress" type="text" autocomplete="address-line1" required />
+          </div>
+          <div class="field">
+            <label for="homeCity">City <span class="req">*</span></label>
+            <input id="homeCity" name="homeCity" type="text" autocomplete="address-level2" required />
+          </div>
+          <div class="field">
+            <label for="homeState">State <span class="req">*</span></label>
+            <select id="homeState" name="homeState" class="state-select" autocomplete="address-level1" required></select>
+          </div>
+          <div class="field">
+            <label for="homeZip">ZIP <span class="req">*</span></label>
+            <input id="homeZip" name="homeZip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}(-\d{4})?" maxlength="10" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Business address -->
+      <section class="card" data-step="3">
+        <header class="card__head">
+          <span class="card__num">3</span>
+          <div>
+            <h2>Business address</h2>
+            <p>Where business materials and event packages should go.</p>
+          </div>
+        </header>
+
+        <label class="check check--inline">
+          <input type="checkbox" id="sameAsHome" name="sameAsHome" value="Yes" />
+          <span>My business address is the same as my home address</span>
+        </label>
+
+        <div class="grid grid--addr" id="businessFields">
+          <div class="field field--full">
+            <label for="businessAddress">Street address <span class="req">*</span></label>
+            <input id="businessAddress" name="businessAddress" type="text" required />
+          </div>
+          <div class="field">
+            <label for="businessCity">City <span class="req">*</span></label>
+            <input id="businessCity" name="businessCity" type="text" required />
+          </div>
+          <div class="field">
+            <label for="businessState">State <span class="req">*</span></label>
+            <select id="businessState" name="businessState" class="state-select" required></select>
+          </div>
+          <div class="field">
+            <label for="businessZip">ZIP <span class="req">*</span></label>
+            <input id="businessZip" name="businessZip" type="text" inputmode="numeric" pattern="\d{5}(-\d{4})?" maxlength="10" required />
+          </div>
+          <div class="field field--full">
+            <label for="assistantName">Assistant or receptionist name <span class="opt">(if applicable)</span></label>
+            <input id="assistantName" name="assistantName" type="text" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Milestones & family -->
+      <section class="card" data-step="4">
+        <header class="card__head">
+          <span class="card__num">4</span>
+          <div>
+            <h2>Milestones &amp; family</h2>
+            <p>Help us celebrate the people and dates that matter most to you.</p>
+          </div>
+        </header>
+
+        <fieldset class="field">
+          <legend>Your birthday <span class="req">*</span></legend>
+          <div class="grid grid--3">
+            <select id="birthMonth" name="birthMonth" aria-label="Birth month" required>
+              <option value="">Month</option>
+            </select>
+            <select id="birthDay" name="birthDay" aria-label="Birth day" required>
+              <option value="">Day</option>
+            </select>
+            <input id="birthYear" name="birthYear" type="text" inputmode="numeric" maxlength="4" pattern="(19|20)\d{2}" placeholder="Year (optional)" aria-label="Birth year (optional)" />
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Marital status <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="maritalStatus" value="Married" required /><span>Married</span></label>
+            <label class="choice"><input type="radio" name="maritalStatus" value="Domestic partner" /><span>Domestic partner</span></label>
+            <label class="choice"><input type="radio" name="maritalStatus" value="Single" /><span>Single</span></label>
+          </div>
+        </fieldset>
+
+        <div id="partnerFields" class="reveal" hidden>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="spouseName">Spouse or partner's name <span class="req">*</span></label>
+              <input id="spouseName" name="spouseName" type="text" data-required-when-visible />
+            </div>
+            <div class="field">
+              <label for="spouseBirthday">Spouse or partner's birthday <span class="opt">(optional)</span></label>
+              <input id="spouseBirthday" name="spouseBirthday" type="date" />
+            </div>
+            <div class="field">
+              <label for="anniversary">Wedding or relationship anniversary <span class="opt">(optional)</span></label>
+              <input id="anniversary" name="anniversary" type="date" />
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Do you have children? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="hasChildren" value="Yes" required /><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="hasChildren" value="No" /><span>No</span></label>
+          </div>
+        </fieldset>
+
+        <div id="childrenFields" class="reveal" hidden>
+          <div id="childrenList" class="children"></div>
+          <button type="button" class="btn btn--ghost" id="addChild">+ Add another child</button>
+        </div>
+
+        <div class="field">
+          <label for="familyNotes">Anything else about your family you'd like us to know?</label>
+          <textarea id="familyNotes" name="familyNotes" rows="3" placeholder="Grandchildren, upcoming weddings or graduations, the family dog. Whatever you'd like to share."></textarea>
+        </div>
+      </section>
+
+      <!-- 5. Event gear & updates -->
+      <section class="card" data-step="5">
+        <header class="card__head">
+          <span class="card__num">5</span>
+          <div>
+            <h2>Event gear &amp; updates</h2>
+            <p>So your gear fits and nothing slips through the cracks.</p>
+          </div>
+        </header>
+
+        <fieldset class="field">
+          <legend>Advisor shirt size <span class="req">*</span></legend>
+          <div class="choices choices--sizes">
+            <label class="choice"><input type="radio" name="shirtSize" value="XS" required /><span>XS</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="S" /><span>S</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="M" /><span>M</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="L" /><span>L</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="XL" /><span>XL</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="XXL" /><span>XXL</span></label>
+            <label class="choice"><input type="radio" name="shirtSize" value="XXXL" /><span>XXXL</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="otherUpdates">Any other updates we should be aware of?</label>
+          <textarea id="otherUpdates" name="otherUpdates" rows="4"></textarea>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+          <span class="btn__label">Submit my information</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p class="muted small">Your information is used only by Allied Elite Financial to keep our agent records current.</p>
+      </div>
+    </form>
+
+    <!-- Thank-you state -->
+    <section class="thanks card" id="thanks" hidden tabindex="-1">
+      <img src="assets/img/mark.png" alt="" width="72" height="72" />
+      <h2>Thank you, <span id="thanksName">friend</span>!</h2>
+      <p>
+        Thanks for keeping us in the loop! Accurate info means smoother mailings, better-fitting gear
+        and fewer follow-up emails from us. We appreciate you.
+      </p>
+      <a class="btn btn--ghost" href="https://alliedelitefinancial.com/">Visit alliedelitefinancial.com</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/img/logo-white.png" alt="Allied Elite Financial" width="120" height="78" />
+    <p>&copy; <span id="year">2026</span> Allied Elite Financial. All rights reserved.</p>
+    <p><a href="mailto:general@retireaef.com">general@retireaef.com</a></p>
+  </footer>
+
+  <template id="childTpl">
+    <div class="child">
+      <div class="child__head">
+        <strong class="child__title">Child</strong>
+        <button type="button" class="link-btn child__remove">Remove</button>
+      </div>
+      <div class="grid grid--2">
+        <div class="field">
+          <label>Name <span class="req">*</span></label>
+          <input type="text" class="child__name" data-required-when-visible />
+        </div>
+        <div class="field">
+          <label>Birthday <span class="opt">(optional)</span></label>
+          <input type="date" class="child__birthday" />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
