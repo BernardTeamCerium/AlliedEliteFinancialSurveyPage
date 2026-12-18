@@ -20,6 +20,7 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  var NETLIFY_FORM = "agent-information-update";
   var form = $("#agentForm");
   var cfg = window.AEF_CONFIG || {};
 
@@ -357,9 +358,10 @@
     var data = collect();
     if (data.website) { showThanks(data.firstName); return; } // bot: pretend success
 
-    if (!cfg.SUBMIT_URL) {
-      console.info("[AEF survey] Preview mode, nothing saved. Payload:", data);
-      showFormError("Preview mode: this form is not connected to the agent database yet, so nothing was saved. See README.md to connect it.");
+    var onNetlify = !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname) && location.protocol !== "file:";
+    if (!onNetlify && !cfg.SUBMIT_URL) {
+      console.info("[AEF survey] Local preview, nothing saved. Payload:", data);
+      showFormError("Local preview: nothing was saved. Submissions are saved once the page is on the live site.");
       return;
     }
 
@@ -367,15 +369,43 @@
     submitBtn.classList.add("is-loading");
     $(".btn__label", submitBtn).textContent = "Submitting…";
 
-    var body = new URLSearchParams();
-    Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+    function encode(extra) {
+      var body = new URLSearchParams(extra || {});
+      Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+      return body;
+    }
 
-    // Apps Script web apps don't return CORS headers, so the request is sent
-    // "no-cors". The response can't be read, but the row is still written.
-    fetch(cfg.SUBMIT_URL, { method: "POST", mode: "no-cors", body: body })
-      .then(function () { showThanks(data.firstName); })
-      .catch(function () {
-        showFormError("We couldn't send your information. Please check your connection and try again, or email general@retireaef.com.");
+    var sends = [];
+
+    // 1. Netlify Forms: saved under Forms → "agent-information-update" in the Netlify dashboard.
+    if (onNetlify) {
+      sends.push(
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encode({ "form-name": NETLIFY_FORM }).toString()
+        }).then(function (res) {
+          if (!res.ok) throw new Error("Netlify Forms returned " + res.status);
+        })
+      );
+    }
+
+    // 2. Optional Google Sheet (apps-script/Code.gs). Apps Script sends no CORS
+    //    headers, so this is "no-cors": the response can't be read, but the row is written.
+    if (cfg.SUBMIT_URL) {
+      sends.push(fetch(cfg.SUBMIT_URL, { method: "POST", mode: "no-cors", body: encode() }));
+    }
+
+    // Success if at least one destination accepted the response.
+    Promise.allSettled(sends)
+      .then(function (results) {
+        var ok = results.some(function (r) { return r.status === "fulfilled"; });
+        results.forEach(function (r) { if (r.status === "rejected") console.error("[AEF survey]", r.reason); });
+        if (ok) {
+          showThanks(data.firstName);
+        } else {
+          showFormError("We couldn't send your information. Please try again, or email general@retireaef.com.");
+        }
       })
       .then(function () {
         submitBtn.disabled = false;

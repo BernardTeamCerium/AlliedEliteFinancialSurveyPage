@@ -347,6 +347,57 @@
     <p><a href="mailto:general@retireaef.com">general@retireaef.com</a></p>
   </footer>
 
+  <!--
+    Netlify Forms reads this hidden form when the site deploys, so it knows every
+    field the survey sends. The visible form above posts to it with JavaScript.
+    Keep this list in step with collect() in assets/js/app.js.
+  -->
+  <form name="agent-information-update" data-netlify="true" netlify-honeypot="website" hidden>
+    <input type="text" name="submittedAt" />
+    <input type="text" name="firstName" />
+    <input type="text" name="lastName" />
+    <input type="text" name="mainPhone" />
+    <input type="text" name="secondaryPhone" />
+    <input type="text" name="email" />
+    <input type="text" name="homeAddress" />
+    <input type="text" name="homeCity" />
+    <input type="text" name="homeState" />
+    <input type="text" name="homeZip" />
+    <input type="text" name="businessSameAsHome" />
+    <input type="text" name="businessAddress" />
+    <input type="text" name="businessCity" />
+    <input type="text" name="businessState" />
+    <input type="text" name="businessZip" />
+    <input type="text" name="assistantName" />
+    <input type="text" name="birthday" />
+    <input type="text" name="birthMonth" />
+    <input type="text" name="birthDay" />
+    <input type="text" name="maritalStatus" />
+    <input type="text" name="spouseName" />
+    <input type="text" name="spouseBirthday" />
+    <input type="text" name="anniversary" />
+    <input type="text" name="hasChildren" />
+    <input type="text" name="numberOfChildren" />
+    <input type="text" name="children" />
+    <input type="text" name="childrenJson" />
+    <textarea name="familyNotes"></textarea>
+    <input type="text" name="specialInterests" />
+    <input type="text" name="sportsTeams" />
+    <input type="text" name="favoriteRestaurant" />
+    <input type="text" name="musicType" />
+    <input type="text" name="cigar" />
+    <input type="text" name="wine" />
+    <input type="text" name="beer" />
+    <input type="text" name="cocktail" />
+    <input type="text" name="dessert" />
+    <input type="text" name="coffee" />
+    <input type="text" name="travelDestination" />
+    <textarea name="foodPreferences"></textarea>
+    <input type="text" name="shirtSize" />
+    <textarea name="otherUpdates"></textarea>
+    <input type="text" name="website" />
+  </form>
+
   <template id="childTpl">
     <div class="child">
       <div class="child__head">

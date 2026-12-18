@@ -3,7 +3,7 @@
 A branded, single-page survey for the annual agent information update. It replaces the
 Google Form *"Allied Elite Financial - 2026 Agent Information Update Request"* and adds
 birthday, anniversary, spouse/partner and children questions. Every response is saved
-as a row in a Google Sheet, which serves as the agent database.
+in Netlify Forms, and optionally also as a row in a Google Sheet.
 
 ```
 index.html             the survey page
@@ -27,10 +27,29 @@ apps-script/Code.gs    Google Apps Script that writes responses to the Sheet
 
 \* required. Spouse/partner and children fields only appear when they apply.
 
-## Connect it to the agent database (one time, about 5 minutes)
+## Where responses are saved
+
+### Netlify Forms (on by default)
+
+On the live Netlify site every submission is saved automatically. Nothing needs configuring in the code.
+
+- **See responses:** Netlify dashboard → your site → **Forms** → **agent-information-update**.
+  Each submission shows every field. Use **Download as CSV** to open them in Excel or Google Sheets.
+- **If no form appears there:** go to **Forms** and click **Enable form detection**, then
+  **Deploys → Trigger deploy → Deploy site**. Netlify only finds the form during a deploy.
+- **Email alerts:** **Site configuration → Notifications → Emails and webhooks → Form submission notifications**.
+- The free Netlify plan includes 100 form submissions a month.
+
+How it works: a hidden form near the bottom of `index.html` lists every field so Netlify
+recognizes it at deploy time, and `assets/js/app.js` posts each response to it. If you add a
+question, add its field name to that hidden form too.
+
+### Google Sheet (optional)
+
+To also write each response straight into a Google Sheet:
 
 1. **Create the Sheet.** In Google Drive, create a new Google Sheet, for example
-   *"AEF Agent Directory"*. Use an account the company owns, since that account owns the data.
+   *"AEF Agent Directory"*. Use an account the company owns.
 2. **Add the script.** In the Sheet, open **Extensions → Apps Script**. Delete what's there,
    paste in the contents of `apps-script/Code.gs`, and save.
    - Optional: set `NOTIFY_EMAIL` to get an email for every new response.
@@ -38,22 +57,17 @@ apps-script/Code.gs    Google Apps Script that writes responses to the Sheet
    - *Execute as:* **Me**
    - *Who has access:* **Anyone**
 
-   Click **Deploy**, approve the permissions, and copy the **Web app URL**
-   (it ends in `/exec`).
+   Click **Deploy**, approve the permissions, and copy the **Web app URL** (it ends in `/exec`).
 4. **Point the page at it.** Paste that URL into `assets/js/config.js`:
 
    ```js
    window.AEF_CONFIG = { SUBMIT_URL: "https://script.google.com/macros/s/XXXX/exec" };
    ```
 
-5. **Test.** Submit the form once. A new **Agent Directory** tab appears in the Sheet with
-   headers and your row.
-
 If you later edit `Code.gs`, use **Deploy → Manage deployments → Edit → New version**
 so the same URL keeps working.
 
-Until `SUBMIT_URL` is set the page runs in preview mode: everything works except saving,
-and submitting shows a notice.
+Opened locally (localhost), the page saves nothing and says so when you submit.
 
 ## Hosting
 
